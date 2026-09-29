@@ -85,6 +85,20 @@ public class DoublyListClass {
 		return element;
 	}
 
+	// Partie 2 - Q3 : recherche non-récursive du milieu sans compteur (parcours des liens)
+	public Integer trouverMilieu() {
+		if (header == null) {
+			return null;
+		}
+		Node gauche = header;
+		Node droite = trailer;
+		while (gauche != droite && gauche.getNext() != droite) {
+			gauche = gauche.getNext();
+			droite = droite.getPrev();
+		}
+		return gauche.getElement();
+	}
+
 	// Partie 1.4 - Q2 : comparaison de deux listes doublement chaînées
 	@Override
 	public boolean equals(Object obj) {
@@ -183,5 +197,21 @@ public class DoublyListClass {
 		System.out.println("liste.equals(liste2) : " + liste.equals(liste2));
 		System.out.println("liste.equals(liste3) : " + liste.equals(liste3));
 		System.out.println("liste.equals(null) : " + liste.equals(null));
+
+		// Tests recherche du milieu sans compteur (partie 2.3)
+		DoublyListClass impaire = new DoublyListClass();
+		impaire.addLast(1);
+		impaire.addLast(2);
+		impaire.addLast(3);
+		impaire.addLast(4);
+		impaire.addLast(5);
+		System.out.println("Milieu de " + impaire + " : " + impaire.trouverMilieu());
+
+		DoublyListClass paire = new DoublyListClass();
+		paire.addLast(10);
+		paire.addLast(20);
+		paire.addLast(30);
+		paire.addLast(40);
+		System.out.println("Milieu de " + paire + " : " + paire.trouverMilieu());
 	}
 }
