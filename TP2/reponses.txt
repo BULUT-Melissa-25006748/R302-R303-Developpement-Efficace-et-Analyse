@@ -1,0 +1,31 @@
+1.1 Liste simple d'entiers
+
+Question sur static :
+
+Si la classe Node n'était pas déclarée static, chaque noeud garderait une référence implicite vers l'instance de SinglyListClass qui l'a créé. Cela consommerait de la mémoire inutilement pour chaque noeud et empêcherait d'instancier Node sans instance de SinglyListClass. La déclarer static évite ce surcoût.
+
+1.2 Liste simple : questions subsidiaires
+
+Question 1 :
+
+Si la liste est vide ou ne contient qu'un seul élément, on retourne null.
+Sinon, on part de la tête (header) et on avance tant que courant.next.next != null.
+Quand la boucle s'arrête, courant pointe sur l'avant-dernier noeud.
+
+Question 2 :
+
+On utilise trois variables : precedent = null, courant = header et suivant.
+Tant que courant != null :
+- suivant = courant.next
+- courant.next = precedent
+- precedent = courant
+- courant = suivant
+À la fin, header = precedent. On n'utilise que 3 références, donc un espace constant O(1) et aucune récursivité.
+
+Question 3 :
+
+Pour échanger deux noeuds x et y par leurs liens :
+- Si x ou y est null, ou si x == y, on ne fait rien.
+- On parcourt la liste depuis header pour trouver les prédécesseurs prevX et prevY (null si le noeud est en tête). Si l'un des deux n'est pas dans la liste, on s'arrête.
+- Si x et y sont adjacents (x.next == y) : on relie prevX (ou header) à y, puis x.next = y.next et y.next = x (cas symétrique si y.next == x).
+- Sinon (non adjacents) : on relie prevX (ou header) à y, prevY (ou header) à x, puis on échange x.next et y.next avec une variable temporaire.
