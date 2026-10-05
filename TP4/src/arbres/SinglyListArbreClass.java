@@ -1,17 +1,26 @@
 package arbres;
 
+import java.util.LinkedList;
+import java.util.Queue;
+
 public class SinglyListArbreClass<T> {
 		private T value;	
 		private SinglyListArbreClass<T> left;	
 		private SinglyListArbreClass<T> right;
 		
 		public SinglyListArbreClass() {				
-			this.value = value;        
+			this.value = null;        
 			this.left = null;        
 			this.right = null;		
-			}				
+		}				
+		
+		public SinglyListArbreClass(T value) {
+			this.value = value;
+			this.left = null;
+			this.right = null;
+		}
 			
-		public SinglyListArbreClass(T value, SinglyListArbreClass<T> left,SinglyListArbreClass<T> right) {		
+		public SinglyListArbreClass(T value, SinglyListArbreClass<T> left, SinglyListArbreClass<T> right) {		
 			this.value = value;		
 			this.left = left;		
 			this.right = right;	
@@ -20,6 +29,10 @@ public class SinglyListArbreClass<T> {
 		public T getValue() {				
 			return value;		
 		}		
+		
+		public void setValue(T value) {
+			this.value = value;
+		}
 				
 		public SinglyListArbreClass<T> getLeft() {				
 			return left;		
@@ -37,6 +50,27 @@ public class SinglyListArbreClass<T> {
 			this.right = right;		
 		}		
 		
+		public boolean estFeuille() {
+			return this.left == null && this.right == null;
+		}
+		
+		public int taille() {
+			int total = 1;
+			if (this.left != null) {
+				total += this.left.taille();
+			}
+			if (this.right != null) {
+				total += this.right.taille();
+			}
+			return total;
+		}
+		
+		public int hauteur() {
+			int hGauche = (this.left == null) ? 0 : this.left.hauteur();
+			int hDroite = (this.right == null) ? 0 : this.right.hauteur();
+			return 1 + Math.max(hGauche, hDroite);
+		}
+		
 		public String parcoursPrefixe() {        
 			StringBuilder sb = new StringBuilder();        
 			sb.append(this.value).append(" ");        
@@ -48,6 +82,18 @@ public class SinglyListArbreClass<T> {
 			}        
 			return sb.toString();    
 		}		
+		
+		public String parcoursInfixe() {
+			StringBuilder sb = new StringBuilder();
+			if (this.left != null) {
+				sb.append(this.left.parcoursInfixe());
+			}
+			sb.append(this.value).append(" ");
+			if (this.right != null) {
+				sb.append(this.right.parcoursInfixe());
+			}
+			return sb.toString();
+		}
 		
 		public String parcoursPostfixe() {
 		    StringBuilder sb = new StringBuilder();
@@ -61,14 +107,27 @@ public class SinglyListArbreClass<T> {
 		    return sb.toString();
 		}
 		
+		public String parcoursLargeur() {
+			StringBuilder sb = new StringBuilder();
+			Queue<SinglyListArbreClass<T>> file = new LinkedList<>();
+			file.add(this);
+			while (!file.isEmpty()) {
+				SinglyListArbreClass<T> courant = file.poll();
+				sb.append(courant.value).append(" ");
+				if (courant.left != null) {
+					file.add(courant.left);
+				}
+				if (courant.right != null) {
+					file.add(courant.right);
+				}
+			}
+			return sb.toString();
+		}
+		
+		@Override
 		public String toString() {        
 			return parcoursPrefixe();    
 		}
-		public SinglyListArbreClass(T value ) {
-			this.value = value;
-			this.left = null;
-			this.right = null;
-			}
 		
 		public static void main (String[] args) {		
 		SinglyListArbreClass<String> deux = new SinglyListArbreClass<>("2");        

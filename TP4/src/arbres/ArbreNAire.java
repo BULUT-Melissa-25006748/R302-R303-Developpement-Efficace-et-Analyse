@@ -2,6 +2,8 @@ package arbres;
 
 import java.util.List;
 import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.Queue;
 
 public class ArbreNAire<T> {	
 	private T value;	
@@ -16,13 +18,31 @@ public class ArbreNAire<T> {
 		return value;
 	}		
 	
+	public void setValue(T value) {
+		this.value = value;
+	}
+	
 	public List<ArbreNAire<T>> getChildren() {		
 		return children;	
 	}		
 	
+	public boolean estFeuille() {
+		return this.children.isEmpty();
+	}
+	
+	public int taille() {
+		int total = 1;
+		for (ArbreNAire<T> child : this.children) {
+			total += child.taille();
+		}
+		return total;
+	}
+	
 	public ArbreNAire<T> ajoutChild(ArbreNAire<T> child){	
+		if (child != null) {
 			this.children.add(child);
-			return child;
+		}
+		return child;
 	}		
 	
 	public String parcoursPrefixe() {        
@@ -34,6 +54,30 @@ public class ArbreNAire<T> {
 		return sb.toString();    
 	}		
 	
+	public String parcoursPostfixe() {
+		StringBuilder sb = new StringBuilder();
+		for (ArbreNAire<T> child : this.children) {
+			sb.append(child.parcoursPostfixe());
+		}
+		sb.append(this.value).append(" ");
+		return sb.toString();
+	}
+	
+	public String parcoursLargeur() {
+		StringBuilder sb = new StringBuilder();
+		Queue<ArbreNAire<T>> file = new LinkedList<>();
+		file.add(this);
+		while (!file.isEmpty()) {
+			ArbreNAire<T> courant = file.poll();
+			sb.append(courant.value).append(" ");
+			for (ArbreNAire<T> child : courant.children) {
+				file.add(child);
+			}
+		}
+		return sb.toString();
+	}
+	
+	@Override
 	public String toString() {        
 		return parcoursPrefixe();    
 	}
@@ -72,6 +116,8 @@ public class ArbreNAire<T> {
 	body.ajoutChild(h1);
 	body.ajoutChild(p);
 		
-	System.out.println("Parcours du DOM HTML : "+ html.parcoursPrefixe());
+	System.out.println("Parcours du DOM HTML (préfixé) : "+ html.parcoursPrefixe());
+	System.out.println("Parcours du DOM HTML (postfixé) : "+ html.parcoursPostfixe());
+	System.out.println("Parcours du DOM HTML (largeur) : "+ html.parcoursLargeur());
 	}
 }
