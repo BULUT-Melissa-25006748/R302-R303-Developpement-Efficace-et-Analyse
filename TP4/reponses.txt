@@ -9,6 +9,7 @@ Pour démontrer :
 - Situations techniques
     - Système de fichiers
     - Auto-complétion
+    - DOM HTML / XML
 - Situations fonctionnelles
     - Organisation des entreprises
     - Prise de décisions
@@ -22,6 +23,8 @@ Façons différentes de parcourir :
     - Préfixé (Racine / Gauche / Droite)
     - Infixé (Gauche / Racine / Droite)
     - Postfixé (Gauche / Droite / Racine)
+
+Toutes ne sont pas applicables à un arbre n-aire : le parcours en largeur, le parcours préfixé et le parcours postfixé fonctionnent, mais pas le parcours infixé car un noeud peut avoir plus de deux enfants (il n'y a pas de séparation unique gauche / droite).
     
 Question 4 : 
 
@@ -31,5 +34,10 @@ C'est le parcours en profondeur préfixé.
 
 Question 1 :
 
-Oui, le code est réutilisable pour du JSON, ArbreNAire <T> est adaptée car elle gère une liste d'enfants (List <ArbreNAire<T>>) et un type générique T.
-Pour décrire un arbre de solutions pour un jeu d'échecs, ou un arbre de décision : SinglyListArbreClass<T> convient car ces arbres sont généralement binaires.
+Oui, le code est réutilisable pour du JSON : ArbreNAire<T> est adaptée car elle gère une liste d'enfants (List<ArbreNAire<T>>) et un type générique T.
+Pour un arbre de décision binaire (oui/non), SinglyListArbreClass<T> convient. Pour un arbre de solutions d'un jeu d'échecs ou un arbre de décision à plusieurs choix, il faut utiliser ArbreNAire<T> car un noeud peut avoir plus de deux fils.
+
+Question 2 :
+
+Expression : (2 + 3) * 5 - (9 - (1 + (3 + 4)) * 3)
+Parcours postfixé : 2 3 + 5 * 9 1 3 4 + + 3 * - -
