@@ -1,0 +1,33 @@
+2 Quicksort
+
+2.1 Implémentation de base
+
+Question 1 :
+
+Exemple avec le tableau [7, 2, 9, 1, 5], pivot = 5 (dernier élément), i = 0 :
+- j = 0 (valeur 7) : 7 > 5, rien ne change -> [7, 2, 9, 1, 5], i = 0
+- j = 1 (valeur 2) : 2 <= 5, échange indices 0 et 1, i++ -> [2, 7, 9, 1, 5], i = 1
+- j = 2 (valeur 9) : 9 > 5, rien ne change -> [2, 7, 9, 1, 5], i = 1
+- j = 3 (valeur 1) : 1 <= 5, échange indices 1 et 3, i++ -> [2, 1, 9, 7, 5], i = 2
+- Fin de boucle : échange pivot (indice 4) et indice i (2) -> [2, 1, 5, 7, 9]
+
+Le pivot 5 est bien placé à l'indice 2, avec les éléments <= 5 à gauche et > 5 à droite.
+
+2.2 Passage à l'échelle
+
+Question 3 :
+
+System.nanoTime() retourne un temps en nanosecondes (10^-9 seconde).
+Pour l'adapter en millisecondes, on divise le temps écoulé (fin - debut) par 1 000 000.
+
+2.3.1 Quicksort randomisé
+
+Question 1 :
+
+Dans le pire cas, la complexité du Quicksort est en O(n^2). Cela arrive par exemple quand la liste est déjà triée (ou triée à l'envers) et qu'on choisit toujours le dernier élément comme pivot.
+
+2.3.2 Médiane-de-trois
+
+Question 1 :
+
+Une heuristique est une méthode pratique qui permet de trouver rapidement une bonne solution approchée à un problème, sans garantir la solution optimale dans tous les cas. Ici, elle permet d'estimer un bon pivot en O(1) à partir de 3 valeurs (début, milieu, fin) au lieu de calculer la vraie médiane.
