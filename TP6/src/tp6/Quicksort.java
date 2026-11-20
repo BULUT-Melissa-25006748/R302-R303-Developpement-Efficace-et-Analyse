@@ -34,6 +34,21 @@ public class Quicksort {
 		}
 	}
 
+	// Partie 2.3.1 : Quicksort randomisé (choix aléatoire du pivot)
+	public static int partitionRandomise(ArrayList<Integer> liste, int debut, int fin) {
+		int indexAleatoire = debut + RANDOM.nextInt(fin - debut + 1);
+		Collections.swap(liste, indexAleatoire, fin);
+		return partition(liste, debut, fin);
+	}
+
+	public static void quicksortRandomise(ArrayList<Integer> liste, int debut, int fin) {
+		if (debut < fin) {
+			int indexPivot = partitionRandomise(liste, debut, fin);
+			quicksortRandomise(liste, debut, indexPivot - 1);
+			quicksortRandomise(liste, indexPivot + 1, fin);
+		}
+	}
+
 	// Partie 2.2 : initialisation aléatoire d'une ArrayList de taille size
 	public static void randomInit(ArrayList<Integer> input, int size) {
 		input.clear();
@@ -61,6 +76,15 @@ public class Quicksort {
 		return (finTemps - debutTemps) / 1_000_000.0; // conversion nanosecondes -> millisecondes
 	}
 
+	public static double mesurerQuicksortRandomise(ArrayList<Integer> liste) {
+		long debutTemps = System.nanoTime();
+		if (!liste.isEmpty()) {
+			quicksortRandomise(liste, 0, liste.size() - 1);
+		}
+		long finTemps = System.nanoTime();
+		return (finTemps - debutTemps) / 1_000_000.0;
+	}
+
 	public static void main(String[] args) {
 		// Test de base (partie 2.1)
 		ArrayList<Integer> liste = new ArrayList<>();
@@ -68,22 +92,29 @@ public class Quicksort {
 		quicksort(liste, 0, liste.size() - 1);
 		System.out.println("Test de base : " + liste);
 
-		// Mesures de passage à l'échelle (partie 2.2)
+		// Comparaison Quicksort classique vs randomisé (parties 2.2 et 2.3.1)
 		int[] tailles = { 1000, 5000, 10000, 25000, 50000, 100000, 200000, 500000 };
 		File csvFile = new File("TP6").isDirectory() ? new File("TP6/resultats_quicksort.csv") : new File("resultats_quicksort.csv");
 
 		try (PrintWriter pw = new PrintWriter(new FileWriter(csvFile))) {
-			pw.println("taille,quicksort_classique_ms");
-			System.out.println("\n--- Relevés Quicksort classique (en ms) ---");
+			pw.println("taille,classique_ms,randomise_ms");
+			System.out.println("\n--- Comparaison Quicksort classique vs randomisé (en ms) ---");
 			for (int taille : tailles) {
-				ArrayList<Integer> donnees = new ArrayList<>();
-				randomInit(donnees, taille);
-				double tempsMs = mesurerQuicksort(donnees);
-				if (!estTrie(donnees)) {
-					throw new AssertionError("La liste n'est pas triée pour taille = " + taille);
+				ArrayList<Integer> base = new ArrayList<>();
+				randomInit(base, taille);
+
+				ArrayList<Integer> copie1 = new ArrayList<>(base);
+				ArrayList<Integer> copie2 = new ArrayList<>(base);
+
+				double tClassique = mesurerQuicksort(copie1);
+				double tRandomise = mesurerQuicksortRandomise(copie2);
+
+				if (!estTrie(copie1) || !estTrie(copie2)) {
+					throw new AssertionError("Erreur de tri pour taille = " + taille);
 				}
-				System.out.printf(Locale.US, "taille = %7d -> %.3f ms%n", taille, tempsMs);
-				pw.printf(Locale.US, "%d,%.3f%n", taille, tempsMs);
+				System.out.printf(Locale.US, "taille = %7d -> classique : %7.3f ms | randomisé : %7.3f ms%n",
+						taille, tClassique, tRandomise);
+				pw.printf(Locale.US, "%d,%.3f,%.3f%n", taille, tClassique, tRandomise);
 			}
 			System.out.println("Résultats enregistrés dans " + csvFile.getPath());
 		} catch (IOException e) {
