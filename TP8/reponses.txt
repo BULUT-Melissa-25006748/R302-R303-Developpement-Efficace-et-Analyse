@@ -1,0 +1,16 @@
+1 Compétition sportive
+
+Question 2 :
+
+Pour gérer l'ensemble d'amateurs, on choisit un HashSet<Amateur>.
+C'est un ensemble (donc pas de doublons), les amateurs n'ont pas besoin d'être classés et les opérations d'ajout, suppression et recherche sont en O(1) en moyenne.
+
+Question 4 :
+
+Pour que les compétiteurs puissent être classés selon leurs scores, la classe Competiteur implémente l'interface Comparable<Competiteur> et redéfinit la méthode compareTo().
+On compare d'abord les scores par ordre décroissant, puis en cas d'égalité de score on départage par le nom pour éviter que deux compétiteurs ex aequo soient considérés comme identiques par un TreeSet.
+
+Question 5 :
+
+Pour maintenir l'ensemble des compétiteurs trié à tout moment, on choisit un TreeSet<Competiteur>.
+Il empêche les doublons et garde automatiquement les éléments triés à chaque insertion selon compareTo() en O(log n).
