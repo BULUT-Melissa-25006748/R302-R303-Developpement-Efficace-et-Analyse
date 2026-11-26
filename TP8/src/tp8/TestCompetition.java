@@ -10,6 +10,14 @@ public class TestCompetition {
 		comp.ajouterAmateur(new Amateur("Yanis", 70));
 		comp.ajouterAmateur(new Amateur("Camille", 40));
 
+		// Ajout de 4 compétiteurs dans le désordre (dont 2 ex aequo à 150)
+		comp.ajouterCompetiteur(new Competiteur("Ines", 120));
+		comp.ajouterCompetiteur(new Competiteur("Hugo", 185));
+		comp.ajouterCompetiteur(new Competiteur("Nadia", 150));
+		comp.ajouterCompetiteur(new Competiteur("Adam", 150));
+
 		comp.afficherAmateurs();
+		System.out.println();
+		comp.afficherCompetiteurs();
 	}
 }
